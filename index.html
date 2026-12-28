@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa in Affitto – Garda</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-slate-800 selection:text-white">
+
+    <!-- 1) Minimal Header -->
+    <header class="border-b border-slate-100 bg-white">
+        <div class="max-w-5xl mx-auto px-5 py-10 sm:py-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">
+                    Appartamento in Affitto – Garda
+                </h1>
+                <p class="text-slate-500 mt-2 text-base sm:text-lg">
+                    Disponibile per affitti annuali / contratti transitori
+                </p>
+            </div>
+            <a href="#contatti" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-slate-900 hover:bg-slate-700 rounded-lg transition-colors self-start sm:self-auto">
+                Contatti
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-5 py-12 sm:py-16 space-y-20">
+
+        <!-- 2) Prominent Photo Gallery Grid -->
+        <section id="galleria">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                
+                <!-- Esterno -->
+                <button type="button" onclick="openLightbox('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85', 'Esterno della casa')"
+                        class="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" 
+                         alt="Esterno della casa" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x600/f1f5f9/475569?text=Esterno'">
+                </button>
+
+                <!-- Soggiorno -->
+                <button type="button" onclick="openLightbox('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1400&q=85', 'Soggiorno')"
+                        class="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80" 
+                         alt="Soggiorno" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x600/f1f5f9/475569?text=Soggiorno'">
+                </button>
+
+                <!-- Cucina -->
+                <button type="button" onclick="openLightbox('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1400&q=85', 'Cucina attrezzata')"
+                        class="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" 
+                         alt="Cucina attrezzata" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x600/f1f5f9/475569?text=Cucina'">
+                </button>
+
+                <!-- Camera da letto -->
+                <button type="button" onclick="openLightbox('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1400&q=85', 'Camera da letto')"
+                        class="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80" 
+                         alt="Camera da letto" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x600/f1f5f9/475569?text=Camera+da+letto'">
+                </button>
+
+                <!-- Bagno -->
+                <button type="button" onclick="openLightbox('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=85', 'Bagno')"
+                        class="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" 
+                         alt="Bagno" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x600/f1f5f9/475569?text=Bagno'">
+                </button>
+
+                <!-- Interni / Dettaglio -->
+                <button type="button" onclick="openLightbox('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=85', 'Area esterna e parcheggio')"
+                        class="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" 
+                         alt="Area esterna e parcheggio" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x600/f1f5f9/475569?text=Parcheggio'">
+                </button>
+
+            </div>
+            <p class="text-xs text-slate-400 mt-4 text-center sm:text-left">
+                Clicca su una foto per ingrandirla.
+            </p>
+        </section>
+
+        <!-- 3) Concise Details Section -->
+        <section id="dettagli" class="bg-slate-50 rounded-2xl p-8 sm:p-10 border border-slate-100">
+            <h2 class="text-xl font-semibold text-slate-900 mb-6">Caratteristiche principali</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-5 gap-x-8 text-slate-700">
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                    </svg>
+                    <span><strong class="font-medium text-slate-900">Superficie:</strong> 110 m²</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span><strong class="font-medium text-slate-900">Camere:</strong> 3 camere da letto</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span><strong class="font-medium text-slate-900">Bagni:</strong> 2 bagni completi</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <span><strong class="font-medium text-slate-900">Riscaldamento:</strong> Autonomo</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                    </svg>
+                    <span><strong class="font-medium text-slate-900">Parcheggio:</strong> Posto auto privato</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span><strong class="font-medium text-slate-900">Arredamento:</strong> Completamente arredata</span>
+                </div>
+
+                <div class="flex items-center gap-3 sm:col-span-2 lg:col-span-3 pt-2 border-t border-slate-200/70">
+                    <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span><strong class="font-medium text-slate-900">Contratto:</strong> Annuale (12 mesi) o transitorio – non ad uso turistico</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4) Simple Contact Section -->
+        <section id="contatti" class="text-center py-6">
+            <h2 class="text-2xl font-semibold text-slate-900 mb-3">Informazioni e visite</h2>
+            <p class="text-slate-500 max-w-md mx-auto mb-8">
+                Per conoscere il canone mensile, verificare la disponibilità o fissare una visita, contattaci direttamente.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/393331234567?text=Buongiorno,%20vorrei%20informazioni%20per%20la%20casa%20in%20affitto%20a%20Garda." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-slate-900 hover:bg-slate-700 text-white font-medium transition-colors">
+                    <span>WhatsApp</span>
+                </a>
+
+                <!-- Telefono -->
+                <a href="tel:+393331234567"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 font-medium transition-colors">
+                    <span>+39 333 123 4567</span>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:info@esempio.it?subject=Informazioni%20casa%20in%20affitto%20Garda"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 font-medium transition-colors">
+                    <span>Email</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-100 py-8 text-center text-xs text-slate-400">
+        <p>Garda (VR) &middot; Solo affitti a lungo termine (no uso turistico)</p>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <button type="button" onclick="closeLightbox(event, true)" class="absolute top-5 right-5 text-white/80 hover:text-white bg-slate-800/70 hover:bg-slate-700 p-2 rounded-full transition-colors" aria-label="Chiudi">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <div class="max-w-4xl w-full flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[82vh] w-auto rounded-lg shadow-2xl object-contain">
+            <p id="lightbox-caption" class="text-white/90 text-sm mt-3"></p>
+        </div>
+    </div>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        function openLightbox(src, caption) {
+            lightboxImg.src = src;
+            lightboxImg.alt = caption;
+            lightboxCaption.textContent = caption;
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event, force = false) {
+            if (force || event.target === lightbox) {
+                lightbox.classList.add('hidden');
+                lightboxImg.src = '';
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                closeLightbox(e, true);
+            }
+        });
+    </script>
+
+</body>
+</html>
